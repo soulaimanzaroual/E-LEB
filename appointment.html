@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>طلب موعد — E‑Leb</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header small">
+    <a class="brand mini" href="index.html"><img src="assets/logo.png" style="width:90px;height:50px;vertical-align:middle"/> E‑Leb</a>
+    <div class="lang-switch"><button id="lang-ar" class="btn small">AR</button><button id="lang-fr" class="btn small">FR</button></div>
+  </header>
+  <main class="container narrow">
+    <h2 data-i18n="appt_title">إرسال طلب موعد</h2>
+    <form id="apptForm" class="card form">
+      <label><span data-i18n="full_name">الاسم الكامل</span><input class="input-anim" id="ap_full" required /></label>
+      <label><span>CIN</span><input class="input-anim" id="ap_cin" required /></label>
+      <label><span data-i18n="center_name">اسم المركز</span><input class="input-anim" id="ap_center" required /></label>
+      <label><span data-i18n="phone">الهاتف</span><input class="input-anim" id="ap_phone" required /></label>
+      <label><span data-i18n="reason">السبب</span><textarea class="input-anim" id="ap_reason" rows="3" required></textarea></label>
+      <button class="btn primary" type="submit" data-i18n="send">إرسال</button>
+      <p class="msg" id="ap_msg"></p>
+    </form>
+
+    <div class="card">
+      <h3 data-i18n="track_title">تتبع حالة الموعد</h3>
+      <form id="trackForm" class="form inline">
+        <input class="input-anim" id="tr_key" placeholder="رقم الهاتف أو CIN" />
+        <button class="btn" type="submit" data-i18n="track">تتبع</button>
+      </form>
+      <div id="trackResult" class="msg"></div>
+    </div>
+  </main>
+  <script src="js/app.js"></script>
+  <script>App.initAppointment();</script>
+</body>
+</html>

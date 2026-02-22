@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المتجر — E‑Leb</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header small">
+    <a class="brand mini" href="index.html"><img src="assets/logo.png" style="width:90px;height:90px;vertical-align:middle"/> E‑Leb</a>
+    <div class="lang-switch"><button id="lang-ar" class="btn small">AR</button><button id="lang-fr" class="btn small">FR</button></div>
+  </header>
+  <main class="container">
+    <div class="store-header card">
+      <div class="search">
+        <input class="input-anim" id="st_search" placeholder="بحث عن منتج..." />
+        <span class="badge">المتجر</span>
+      </div>
+      <a class="btn" href="#cart" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'});">🧺 <span data-i18n="cart">السلة</span> (<span id="cartCount">0</span>)</a>
+    </div>
+
+    <section class="products-grid" id="storeItems"></section>
+
+    <section id="cart" class="panel">
+      <div class="card sticky-cart">
+        <h3 data-i18n="checkout">إتمام الطلب</h3>
+        <div id="cartItems"></div>
+        <div class="total"><span>المجموع</span><span id="cartTotal">0 DH</span></div>
+        <form id="checkoutForm" class="form">
+          <div class="grid-3">
+            <label><span data-i18n="full_name">الاسم الكامل</span><input class="input-anim" id="ck_full" required /></label>
+            <label><span data-i18n="phone">الهاتف</span><input class="input-anim" id="ck_phone" required /></label>
+            <label><span data-i18n="location">مكان التسليم</span><input class="input-anim" id="ck_loc" required /></label>
+          </div>
+          <button class="btn primary" type="submit" data-i18n="place_order">تأكيد الطلب</button>
+          <p class="msg" id="ck_msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script>App.initStore();</script>
+</body>
+</html>
